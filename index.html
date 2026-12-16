@@ -203,10 +203,10 @@ nav ul a:hover{color:var(--ink)}
 .marq img{display:block;width:auto;height:auto;max-width:100%;max-height:100%;transition:transform .25s}
 .marq img:hover{transform:scale(1.08)}
 @keyframes marq{to{transform:translateX(-50%)}}
-.marq.drag .tr{animation:none;will-change:transform}
-.marq.drag{cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}
-.marq.drag.grab{cursor:grabbing}
-.marq.drag img{-webkit-user-drag:none;pointer-events:none}
+.drag .tr{animation:none;will-change:transform}
+.drag{cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.drag.grab{cursor:grabbing}
+.drag img,.drag svg{-webkit-user-drag:none;pointer-events:none}
 @media(prefers-reduced-motion:reduce){.marq .tr{animation:none;width:auto}.marq ul{flex-wrap:wrap;justify-content:center;row-gap:28px}.marq ul[aria-hidden]{display:none}}
 @media(max-width:860px){.cl{grid-template-columns:minmax(0,1fr)}.count{min-height:0}}
 @media(max-width:520px){.names{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -453,14 +453,13 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
   addEventListener('keydown', e => { if (e.key === 'Escape' && pl.classList.contains('on')) close(); });
 }
 
-/* sponsors strip: keeps scrolling, and can be dragged or swiped by hand */
-(() => {
-  const box = document.querySelector('.marq');
+/* sponsors and software strips: keep scrolling, and can be dragged or swiped by hand */
+const dragStrip = (box, secs) => {
   if (!box || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const tr = box.querySelector('.tr');
   box.classList.add('drag');
   let half = 0, x = 0, v = 0, last = performance.now(), down = false, hover = false, px = 0, pt = 0;
-  const auto = () => half / 45;                       // one full loop every ~45 s
+  const auto = () => half / secs;                     // one full loop every `secs` seconds
   const measure = () => { half = tr.scrollWidth / 2; };
   const wrap = () => { if (!half) return; x %= half; if (x > 0) x -= half; };
   measure(); addEventListener('resize', measure);
@@ -489,7 +488,9 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
   });
   const up = () => { if (!down) return; down = false; box.classList.remove('grab'); v = Math.max(-3000, Math.min(3000, v)); };
   box.addEventListener('pointerup', up); box.addEventListener('pointercancel', up);
-})();
+};
+dragStrip(document.querySelector('.marq'), 45);
+dragStrip(document.querySelector('.chips.mq'), 28);
 </script>
 </body>
 </html>
