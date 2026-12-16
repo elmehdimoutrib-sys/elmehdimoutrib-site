@@ -187,6 +187,16 @@ nav ul a:hover{color:var(--ink)}
 .names{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line);border-left:1px solid var(--line)}
 .names div{border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:clamp(18px,2.6vw,34px) 16px;text-align:center;font-weight:700;font-stretch:110%;font-size:clamp(15px,1.6vw,20px);display:grid;place-items:center;min-height:96px;transition:background .2s}
 .names div:hover{background:var(--bg3)}
+.marq{margin-top:clamp(32px,5vw,56px);overflow:hidden;border-block:1px solid var(--line);padding:clamp(22px,3vw,34px) 0;
+  --mk:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);-webkit-mask-image:var(--mk);mask-image:var(--mk)}
+.marq .tr{display:flex;width:max-content;animation:marq 45s linear infinite}
+.marq:hover .tr{animation-play-state:paused}
+.marq ul{display:flex;align-items:center;gap:clamp(20px,3vw,44px);padding:0 clamp(10px,1.5vw,22px);margin:0;list-style:none}
+.marq li{flex:none;display:flex;align-items:center;justify-content:center;width:clamp(120px,13vw,190px);height:clamp(52px,5.6vw,76px)}
+.marq img{display:block;width:auto;height:auto;max-width:100%;max-height:100%;transition:transform .25s}
+.marq img:hover{transform:scale(1.08)}
+@keyframes marq{to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.marq .tr{animation:none;width:auto}.marq ul{flex-wrap:wrap;justify-content:center;row-gap:28px}.marq ul[aria-hidden]{display:none}}
 @media(max-width:860px){.cl{grid-template-columns:minmax(0,1fr)}.count{min-height:0}}
 @media(max-width:520px){.names{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
@@ -335,6 +345,9 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
     <div class="cl">
       <div class="count vf"><b>9</b><span>brands and institutions that trusted the camera</span></div>
       <div class="names" id="names"></div>
+    </div>
+    <div class="marq" aria-label="Sponsors">
+      <div class="tr"><ul><li><img src="sponsors/royal-air-maroc.png" alt="Royal Air Maroc" width="205" height="140" decoding="async"></li><li><img src="sponsors/frmk.png" alt="FRMK — Fédération Royale Marocaine de Karaté" width="133" height="140" decoding="async"></li><li><img src="sponsors/consolato-italia-casablanca.png" alt="Consolato Generale d’Italia Casablanca" width="161" height="140" decoding="async"></li><li><img src="sponsors/starlight.png" alt="Starlight" width="420" height="62" decoding="async"></li><li><img src="sponsors/jam-show.png" alt="Jam Show" width="163" height="140" decoding="async"></li><li><img src="sponsors/fundacion-real-madrid.png" alt="Fundación Real Madrid" width="120" height="140" decoding="async"></li><li><img src="sponsors/louis-vuitton.png" alt="Louis Vuitton" width="116" height="140" decoding="async"></li><li><img src="sponsors/banque-populaire.png" alt="Banque Populaire" width="420" height="115" decoding="async"></li><li><img src="sponsors/orange.png" alt="Orange" width="420" height="116" decoding="async"></li><li><img src="sponsors/marjane.png" alt="Marjane" width="284" height="140" decoding="async"></li><li><img src="sponsors/axa.png" alt="AXA" width="155" height="140" decoding="async"></li><li><img src="sponsors/loreal-maroc.png" alt="L’Oréal Maroc" width="420" height="121" decoding="async"></li></ul><ul aria-hidden="true"><li><img src="sponsors/royal-air-maroc.png" alt="" width="205" height="140" decoding="async"></li><li><img src="sponsors/frmk.png" alt="" width="133" height="140" decoding="async"></li><li><img src="sponsors/consolato-italia-casablanca.png" alt="" width="161" height="140" decoding="async"></li><li><img src="sponsors/starlight.png" alt="" width="420" height="62" decoding="async"></li><li><img src="sponsors/jam-show.png" alt="" width="163" height="140" decoding="async"></li><li><img src="sponsors/fundacion-real-madrid.png" alt="" width="120" height="140" decoding="async"></li><li><img src="sponsors/louis-vuitton.png" alt="" width="116" height="140" decoding="async"></li><li><img src="sponsors/banque-populaire.png" alt="" width="420" height="115" decoding="async"></li><li><img src="sponsors/orange.png" alt="" width="420" height="116" decoding="async"></li><li><img src="sponsors/marjane.png" alt="" width="284" height="140" decoding="async"></li><li><img src="sponsors/axa.png" alt="" width="155" height="140" decoding="async"></li><li><img src="sponsors/loreal-maroc.png" alt="" width="420" height="121" decoding="async"></li></ul></div>
     </div>
   </div>
 </section>
