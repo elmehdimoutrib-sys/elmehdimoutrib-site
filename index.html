@@ -30,7 +30,8 @@
 "jobTitle":"Audiovisual Director, Photographer, Video Editor & Drone Pilot","email":"mailto:contact@elmehdimoutrib.com","telephone":"+212611566373",
 "address":{"@type":"PostalAddress","addressLocality":"Casablanca","addressCountry":"MA"},
 "knowsAbout":["Directing","Photography","Video editing","Color grading","Drone piloting"],
-"knowsLanguage":["ar","fr","en"]}
+"knowsLanguage":["ar","fr","en"],
+"sameAs":["https://www.youtube.com/@elmehdimoutrib","https://www.facebook.com/share/1EgD6Lwjev/","https://www.linkedin.com/in/moutrib-elmehdi-7164a8225"]}
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -225,6 +226,27 @@ a.ln:hover{border-color:var(--red)}
 .ln small{display:block;color:var(--dim);font-size:13px}
 .ln span{font-size:clamp(16px,1.6vw,19px);font-weight:600;overflow-wrap:anywhere}
 @media(max-width:860px){.ct{grid-template-columns:minmax(0,1fr)}}
+.soc{display:flex;gap:10px;margin-top:28px}
+.soc a{width:48px;height:48px;display:grid;place-items:center;border:1px solid var(--line);border-radius:6px;transition:border-color .2s,background .2s}
+.soc a:hover{border-color:var(--red);background:rgba(212,20,47,.08)}
+.soc svg{width:21px;height:21px;fill:none;stroke:var(--mute);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transition:stroke .2s}
+.soc a:hover svg{stroke:var(--red)}
+.qf{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 24px;margin-top:clamp(48px,7vw,88px);padding-top:clamp(40px,6vw,72px);border-top:1px solid var(--line)}
+.qf .qh,.qf .full{grid-column:1/-1}
+.qf .kick{display:block;color:var(--red);font-size:13px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;margin-bottom:10px}
+.qf h3{font-family:"Bebas Neue",Impact,sans-serif;font-weight:400;font-size:clamp(36px,5vw,60px);line-height:.95;letter-spacing:.01em}
+.qf .lead{margin-top:12px}
+.qf label span{display:block;color:var(--red);font-size:12px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;margin-bottom:10px}
+.qf input,.qf textarea{width:100%;box-sizing:border-box;background:var(--bg3);border:1px solid var(--line);border-radius:6px;color:var(--ink);font:inherit;font-size:16px;padding:15px 16px;transition:border-color .2s}
+.qf textarea{resize:vertical;min-height:150px}
+.qf input::placeholder,.qf textarea::placeholder{color:var(--dim)}
+.qf input:focus,.qf textarea:focus{outline:none;border-color:var(--red)}
+.qf .bad{border-color:var(--red)}
+.qa{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+.qa .btn{cursor:pointer;font:inherit;font-weight:700}
+.qa .btn svg{width:18px;height:18px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.qerr{flex-basis:100%;margin:4px 0 0;color:var(--red);font-size:14px;min-height:1em}
+@media(max-width:640px){.qf{grid-template-columns:minmax(0,1fr)}.qa .btn{flex:1 1 100%;justify-content:center}}
 footer{padding:28px var(--pad);border-top:1px solid var(--line);color:var(--dim);font-size:14px}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
 
@@ -353,6 +375,11 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
     <div>
       <h2>Let’s make your next film together</h2>
       <p class="lead">Commercials, events, documentaries, social content and aerial shots — available for projects in Morocco and abroad.</p>
+      <div class="soc">
+        <a href="https://www.youtube.com/@elmehdimoutrib" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="m10 9 5 3-5 3z"/></svg></a>
+        <a href="https://www.facebook.com/share/1EgD6Lwjev/" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M15 3h-2.5A3.5 3.5 0 0 0 9 6.5V10H6.5v3.5H9V21h3.5v-7.5H15l.5-3.5h-3V7a1 1 0 0 1 1-1H15z"/></svg></a>
+        <a href="https://www.linkedin.com/in/moutrib-elmehdi-7164a8225" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10.5V17M8 7.5v.01M12 17v-6.5M12 13.5c0-1.7 1.1-3 2.6-3s2.4 1 2.4 2.8V17"/></svg></a>
+      </div>
     </div>
     <div class="lines">
       <a class="ln" href="tel:+212611566373"><span class="ic"><svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg></span><div><small>Phone</small><span>+212 611 566 373</span></div></a>
@@ -360,6 +387,19 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
       <div class="ln"><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 22s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="10" r="2.5"/></svg></span><div><small>Based in</small><span>Casablanca, Morocco</span></div></div>
     </div>
   </div>
+  <form class="wrap qf" id="qf" novalidate>
+    <div class="qh"><span class="kick">Brief</span><h3>Tell me about your project</h3><p class="lead">Fill in a few details and send them by email or WhatsApp — I usually reply within a day.</p></div>
+    <label><span>Full name *</span><input name="name" autocomplete="name" required></label>
+    <label><span>Email *</span><input name="email" type="email" autocomplete="email" required></label>
+    <label><span>Phone / WhatsApp *</span><input name="phone" type="tel" autocomplete="tel" required></label>
+    <label><span>Subject *</span><input name="subject" placeholder="Commercial, event coverage, drone shots…" required></label>
+    <label class="full"><span>Your project *</span><textarea name="msg" rows="6" placeholder="Date, place, format, budget…" required></textarea></label>
+    <div class="full qa">
+      <button class="btn" type="submit" value="mail"><svg viewBox="0 0 24 24"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4z"/></svg>Send by email</button>
+      <button class="btn ghost" type="submit" value="wa"><svg viewBox="0 0 24 24"><path d="M20.5 11.6a8.5 8.5 0 0 1-12.6 7.5L3.5 20.5l1.4-4.3a8.5 8.5 0 1 1 15.6-4.6z"/></svg>Send on WhatsApp</button>
+      <p class="qerr" id="qerr" role="alert"></p>
+    </div>
+  </form>
 </section>
 
 <div class="player" id="player" role="dialog" aria-modal="true" aria-labelledby="ptitle">
@@ -480,6 +520,27 @@ const dragStrip = (box, secs) => {
 };
 dragStrip(document.querySelector('.marq'), 45);
 dragStrip(document.querySelector('.chips.mq'), 28);
+
+/* project brief form: no server, so it hands the message to email or WhatsApp */
+(() => {
+  const f = document.getElementById('qf'), err = document.getElementById('qerr');
+  if (!f) return;
+  f.addEventListener('submit', e => {
+    e.preventDefault();
+    const bad = [...f.querySelectorAll('[required]')].filter(i => !i.value.trim() || !i.checkValidity());
+    f.querySelectorAll('.bad').forEach(i => i.classList.remove('bad'));
+    bad.forEach(i => i.classList.add('bad'));
+    if (bad.length) { err.textContent = 'Please fill in every field marked with * (and a valid email).'; bad[0].focus(); return; }
+    err.textContent = '';
+    const v = n => f.elements[n].value.trim();
+    const body = `Name: ${v('name')}\nEmail: ${v('email')}\nPhone / WhatsApp: ${v('phone')}\n\n${v('msg')}`;
+    if ((e.submitter && e.submitter.value) === 'wa') {
+      window.open('https://wa.me/212611566373?text=' + encodeURIComponent(`${v('subject')}\n\n${body}`), '_blank', 'noopener');
+    } else {
+      location.href = 'mailto:contact@elmehdimoutrib.com?subject=' + encodeURIComponent(v('subject')) + '&body=' + encodeURIComponent(body);
+    }
+  });
+})();
 </script>
 </body>
 </html>
