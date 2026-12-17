@@ -205,6 +205,12 @@ nav ul a:hover{color:var(--ink)}
 .lbl{display:block;color:var(--mute);font-size:14px;margin:30px 0 12px}
 .swh{margin:clamp(56px,7vw,96px) 0 clamp(22px,3vw,34px)}
 .about>.chips.mq{margin:0 calc(-1 * var(--pad))}
+/* software strip: same scale and spacing as the sponsors strip */
+.about>.chips.mq{border-top:1px solid var(--line);padding:clamp(22px,3vw,34px) 0 0}
+.about>.mq .set{gap:clamp(44px,6vw,88px);padding-right:clamp(44px,6vw,88px)}
+.about>.mq .chip{border:0;border-radius:0;padding:0;height:clamp(52px,5.6vw,76px);gap:clamp(12px,1.4vw,18px);font-family:var(--wide);font-stretch:110%;font-weight:700;font-size:clamp(18px,2vw,26px);color:var(--ink);transition:transform .25s}
+.about>.mq .chip:hover{border-color:transparent;transform:scale(1.06)}
+.about>.mq .chip svg,.about>.mq .chip .ci{width:clamp(42px,5vw,64px);height:clamp(42px,5vw,64px)}
 .chips{display:flex;flex-wrap:wrap;gap:10px}
 .chip{display:inline-flex;align-items:center;gap:9px;border:1px solid #3a3f48;border-radius:999px;padding:9px 16px 9px 12px;font-size:15px}
 .chip svg{flex:none;width:20px;height:20px;fill:var(--red)}
