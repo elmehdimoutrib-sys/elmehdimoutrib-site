@@ -530,6 +530,24 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
       <div class="ti"><div class="tag"><b>PROJECT ${num}</b>${esc(c)}</div><div class="nm">${esc(a)}${b ? `<span>${esc(b)}</span>` : ''}</div></div>
       <span class="by">ELMEHDI MOUTRIB</span></div>`;
   };
+  /* montage: jump between moments spread through the video, a short cut every ~2.4 s */
+  const ytSend = (f, func, args = []) => f.contentWindow && f.contentWindow.postMessage(JSON.stringify({ event: 'command', func, args }), '*');
+  addEventListener('message', e => {
+    if (!/youtube(-nocookie)?\.com$/.test(new URL(e.origin).hostname)) return;
+    let d; try { d = JSON.parse(e.data); } catch { return; }
+    const f = [...document.querySelectorAll('#grid iframe.pv')].find(x => x.contentWindow === e.source);
+    if (f && d.info && d.info.duration) f._dur = d.info.duration;
+  });
+  const montage = f => {
+    f.contentWindow.postMessage(JSON.stringify({ event: 'listening' }), '*');   // ask the player to report its duration
+    let k = Math.floor(Math.random() * 6);
+    f._cut = setInterval(() => {
+      if (!f._dur) return;
+      const spots = [.12, .3, .48, .62, .78, .9];
+      k = (k + 1 + Math.floor(Math.random() * 2)) % spots.length;
+      ytSend(f, 'seekTo', [Math.max(1, Math.floor(f._dur * spots[k])), true]);
+    }, 2400);
+  };
   document.querySelectorAll('#grid .card[data-i]').forEach(card => {
     const w = work[+card.dataset.i], yt = w[6], vert = w[7];
     if (!yt) return;
@@ -541,11 +559,15 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
         frame.className = 'pv' + (vert ? ' vert' : '');
         frame.tabIndex = -1; frame.setAttribute('aria-hidden', 'true');
         frame.allow = 'autoplay; encrypted-media';
+        const first = Math.round((vert ? 25 : 60) * (.2 + Math.random() * .5));   // open somewhere in the middle, not at 0
         frame.src = 'https://www.youtube-nocookie.com/embed/' + yt +
           '?autoplay=1&mute=1&controls=0&playsinline=1&loop=1&playlist=' + yt +
-          '&start=3&rel=0&modestbranding=1&disablekb=1&iv_load_policy=3&fs=0';
+          '&start=' + first + '&rel=0&modestbranding=1&disablekb=1&iv_load_policy=3&fs=0&enablejsapi=1&origin=' + encodeURIComponent(location.origin);
         const f = frame;
-        f.addEventListener('load', () => setTimeout(() => { if (frame === f) { f.classList.add('on'); mon.classList.add('pvon'); } }, 700));   // let YouTube's loading screen pass
+        f.addEventListener('load', () => {
+          setTimeout(() => { if (frame === f) { f.classList.add('on'); mon.classList.add('pvon'); } }, 700);   // let YouTube's loading screen pass
+          montage(f);
+        });
         if (!mon.querySelector('.ov')) mon.insertAdjacentHTML('beforeend', overlay(+card.dataset.i));
         mon.appendChild(f);
       }, 350);
@@ -554,6 +576,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
       clearTimeout(timer);
       if (!frame) return;
       const f = frame; frame = null;
+      clearInterval(f._cut);
       f.classList.remove('on'); mon.classList.remove('pvon');
       setTimeout(() => f.remove(), 500);
     });
