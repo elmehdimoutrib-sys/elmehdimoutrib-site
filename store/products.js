@@ -18,6 +18,24 @@ const STORE = {
   freeShippingFrom: 500                // livraison gratuite à partir de (DH)
 };
 
+/* Big photos of the page (athletes, banners). Put the file in store/img/ and write its path.
+   Leave "" to show the drawn neon icon instead. */
+const IMAGES = {
+  hero1: { image: "", icon: "shoe"   },   // grande photo du slide 1
+  hero2: { image: "", icon: "jersey" },   // slide 2
+  hero3: { image: "", icon: "ball"   },   // slide 3
+  perf1: { image: "", icon: "shirt"  },   // section blanche « Bring your performance »
+  perf2: { image: "", icon: "shoe"   }    // section verte
+};
+
+/* The 4 green/black blocks under the hero */
+const TILES = [
+  { title: "Collection Homme",  text: "T-shirts, shorts et survêtements pour t'entraîner à fond.", category: "homme",      image: "", icon: "shirt"  },
+  { title: "Collection Femme",  text: "Leggings, brassières et vestes, confort et style.",         category: "femme",      image: "", icon: "bra"    },
+  { title: "Chaussures",        text: "Running, crampons et futsal pour tous les terrains.",        category: "chaussures", image: "", icon: "shoe"   },
+  { title: "Maillots",          text: "Les maillots de tes clubs et de ton équipe nationale.",      category: "maillots",   image: "", icon: "jersey" }
+];
+
 const CATEGORIES = [
   { id: "homme",       name: "Homme",        icon: "shirt" },
   { id: "femme",       name: "Femme",        icon: "bra"   },

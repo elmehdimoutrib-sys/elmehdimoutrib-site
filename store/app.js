@@ -24,7 +24,7 @@
 
   const media = (p, color) => p.image
     ? `<img src="${esc(p.image)}" alt="${esc(p.name)}" loading="lazy">`
-    : `<div class="ph" style="--c:${color || "#1f9a52"}">${icon(catIcon(p))}</div>`;
+    : `<div class="ph" style="--c:${color || "#1c2a1f"}">${icon(catIcon(p))}</div>`;
 
   /* State */
   const store = {
@@ -45,13 +45,19 @@
   $("#waFloat").href = wa("Salam Asser Sport 👋");
   $("#lnkWa").href = wa();
   $("#lnkIg").href = STORE.instagram; $("#lnkFb").href = STORE.facebook; $("#lnkTt").href = STORE.tiktok;
-  $$(".hero-art").forEach(el => el.innerHTML = icon(el.dataset.icon));
+  /* Big photo slots: real photo if given, otherwise neon icon art */
+  $$("[data-slot]").forEach(el => {
+    const s = IMAGES[el.dataset.slot] || {};
+    el.innerHTML = s.image ? `<img src="${esc(s.image)}" alt="">` : `<div class="neon-art">${icon(s.icon)}</div>`;
+  });
 
   /* Categories */
-  $("#catGrid").innerHTML = CATEGORIES.map(c => {
-    const n = PRODUCTS.filter(p => p.category === c.id).length;
-    return `<a href="#boutique" class="cat" data-goto="${c.id}"><div class="c-ico">${icon(c.icon)}</div><b>${esc(c.name)}</b><small>${n} produit${n > 1 ? "s" : ""}</small></a>`;
-  }).join("");
+  /* Tiles under the hero */
+  $("#collections").innerHTML = TILES.map((t, i) => `
+    <a href="#boutique" class="tile${i === 1 || i === 2 ? " alt" : ""}" data-goto="${esc(t.category)}">
+      <div class="tile-text"><h3>${esc(t.title)}</h3><p>${esc(t.text)}</p><span class="more">Voir ›</span></div>
+      <div class="tile-media">${t.image ? `<img src="${esc(t.image)}" alt="">` : icon(t.icon)}</div>
+    </a>`).join("");
   $("#footCats").innerHTML = CATEGORIES.map(c => `<li><a href="#boutique" data-goto="${c.id}">${esc(c.name)}</a></li>`).join("");
   $("#chips").innerHTML = [{ id: "all", name: "Tout" }, ...CATEGORIES, { id: "promo", name: "Promos" }]
     .map(c => `<button class="chip${c.id === "all" ? " active" : ""}" data-filter="${c.id}">${esc(c.name)}</button>`).join("");
@@ -63,7 +69,7 @@
     const badge = promo ? `<span class="badge promo">-${pct}%</span>` : p.badge ? `<span class="badge">${esc(p.badge)}</span>` : "";
     return `<article class="card" data-id="${p.id}">
       <div class="card-media" data-open>
-        ${media(p, p.colors?.[0] === "#fff" ? "#1f9a52" : p.colors?.[0])}
+        ${media(p, p.colors?.[0] === "#fff" ? null : p.colors?.[0])}
         ${badge}
         <div class="card-actions">
           <button data-fav class="${favs.includes(p.id) ? "on" : ""}" aria-label="Favori">${icon("heart")}</button>
@@ -72,15 +78,17 @@
         <button class="quick-add" data-quick>+ Ajouter au panier</button>
       </div>
       <div class="card-body">
-        <div class="card-cat">${esc(catOf(p.category).name)}</div>
-        <h3 class="card-title" data-open>${esc(p.name)}</h3>
+        <div>
+          <div class="card-cat">${esc(catOf(p.category).name)}</div>
+          <h3 class="card-title" data-open>${esc(p.name)}</h3>
+          <div class="swatches">${(p.colors || []).map(c => `<i style="background:${c}"></i>`).join("")}</div>
+        </div>
         <div class="price"><b>${dh(p.price)}</b>${promo ? `<s>${dh(p.oldPrice)}</s>` : ""}</div>
-        <div class="swatches">${(p.colors || []).map(c => `<i style="background:${c}"></i>`).join("")}</div>
       </div>
     </article>`;
   };
 
-  const renderFeatured = () => $("#featured").innerHTML = PRODUCTS.filter(p => p.featured).map(card).join("");
+  const renderFeatured = () => $("#featured").innerHTML = PRODUCTS.filter(p => p.featured).slice(0, 8).map(card).join("");
 
   const renderGrid = () => {
     let list = PRODUCTS.filter(p =>
@@ -105,6 +113,8 @@
     renderGrid();
   };
 
+  const setCount = (sel, n) => { const el = $(sel); el.textContent = n; el.toggleAttribute("data-zero", !n); };
+
   /* Toast */
   let tt;
   const toast = msg => { const t = $("#toast"); t.textContent = msg; t.classList.add("show"); clearTimeout(tt); tt = setTimeout(() => t.classList.remove("show"), 2200); };
@@ -113,7 +123,7 @@
   const toggleFav = id => {
     favs = favs.includes(id) ? favs.filter(x => x !== id) : [...favs, id];
     store.set("as_favs", favs);
-    $("#favCount").textContent = favs.length;
+    setCount("#favCount", favs.length);
     $$(`.card[data-id="${id}"] [data-fav]`).forEach(b => b.classList.toggle("on", favs.includes(id)));
     toast(favs.includes(id) ? "Ajouté aux favoris ❤" : "Retiré des favoris");
     if (onlyFavs) renderGrid();
@@ -132,7 +142,7 @@
 
   const renderCart = () => {
     cart = cart.filter(l => PRODUCTS.some(p => p.id === l.id));
-    $("#cartCount").textContent = cart.reduce((s, l) => s + l.qty, 0);
+    setCount("#cartCount", cart.reduce((s, l) => s + l.qty, 0));
     const total = cartTotal();
     $("#cartTotal").textContent = dh(total);
     const left = STORE.freeShippingFrom - total;
@@ -177,8 +187,8 @@
         <div class="opt-label">Quantité</div>
         <div class="qty"><button data-mq="-1">−</button><span id="mQty">1</span><button data-mq="1">+</button></div>
         <div class="m-actions">
-          <button class="btn btn-primary" data-madd>Ajouter au panier</button>
-          <a class="btn btn-wa" data-mwa target="_blank" rel="noopener">Commander sur WhatsApp</a>
+          <button class="m-btn m-add" data-madd>Ajouter au panier</button>
+          <a class="m-btn m-wa" data-mwa target="_blank" rel="noopener">Commander sur WhatsApp</a>
         </div>
       </div>`;
     const updWa = () => m.querySelector("[data-mwa]").href = wa(
@@ -240,7 +250,6 @@
     if (query) $("#boutique").scrollIntoView({ behavior: "smooth" });
   });
   $("#sort").onchange = e => { sort = e.target.value; renderGrid(); };
-  $("#showPromos").onclick = () => { setFilter("promo"); $("#boutique").scrollIntoView({ behavior: "smooth" }); };
 
   /* Order via WhatsApp */
   $("#orderForm").addEventListener("submit", e => {
@@ -256,11 +265,6 @@
 
   $("#newsForm").addEventListener("submit", e => { e.preventDefault(); e.target.reset(); toast("Merci ! Tu es inscrit ✓"); });
 
-  /* Featured slider buttons */
-  $$("[data-slide]").forEach(b => b.onclick = () => {
-    const s = $("#featured"); s.scrollBy({ left: +b.dataset.slide * (s.clientWidth / 2), behavior: "smooth" });
-  });
-
   /* Hero slider */
   const slides = $$(".hero-slide");
   let cur = 0, timer;
@@ -275,21 +279,9 @@
   dots.forEach((d, i) => d.onclick = () => go(i));
   go(0);
 
-  /* Countdown: to the end of the current week (Sunday 23:59) */
-  const end = new Date(); end.setDate(end.getDate() + ((7 - end.getDay()) % 7)); end.setHours(23, 59, 59, 0);
-  const pad = n => String(n).padStart(2, "0");
-  const tick = () => {
-    let s = Math.max(0, Math.floor((end - Date.now()) / 1000));
-    $("#cdD").textContent = pad(Math.floor(s / 86400)); s %= 86400;
-    $("#cdH").textContent = pad(Math.floor(s / 3600)); s %= 3600;
-    $("#cdM").textContent = pad(Math.floor(s / 60));
-    $("#cdS").textContent = pad(s % 60);
-  };
-  tick(); setInterval(tick, 1000);
-
   /* Header shadow */
   addEventListener("scroll", () => $("#header").classList.toggle("scrolled", scrollY > 10), { passive: true });
 
-  $("#favCount").textContent = favs.length;
+  setCount("#favCount", favs.length);
   renderFeatured(); renderGrid(); renderCart();
 })();

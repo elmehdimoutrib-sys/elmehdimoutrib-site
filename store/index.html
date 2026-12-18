@@ -8,22 +8,12 @@
   <link rel="icon" type="image/png" href="img/logo.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,800;1,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@0,400;0,500;0,600;0,700;1,800;1,900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-  <!-- Announcement bar -->
-  <div class="topbar">
-    <div class="topbar-track">
-      <span>🚚 Livraison partout au Maroc</span>
-      <span>💵 Paiement à la livraison</span>
-      <span>🎁 Livraison gratuite dès <b id="freeShip">500</b> DH</span>
-      <span>🔄 Échange sous 7 jours</span>
-    </div>
-  </div>
-
-  <!-- Header -->
+  <!-- ===== Header ===== -->
   <header class="header" id="header">
     <div class="container header-inner">
       <button class="icon-btn burger" id="burger" aria-label="Menu">
@@ -31,15 +21,16 @@
       </button>
 
       <a href="#" class="brand">
-        <img src="img/logo.png" alt="Asser Sport" width="52" height="52">
+        <img src="img/logo.png" alt="Asser Sport" width="48" height="48">
         <span>ASSER <em>SPORT</em></span>
       </a>
 
       <nav class="nav" id="nav">
         <a href="#accueil">Accueil</a>
-        <a href="#categories">Catégories</a>
+        <a href="#collections">Collections</a>
+        <a href="#produits">Produits</a>
         <a href="#boutique">Boutique</a>
-        <a href="#promos">Promos</a>
+        <a href="#boutique" data-goto="promo">Promos</a>
         <a href="#contact">Contact</a>
       </nav>
 
@@ -57,124 +48,107 @@
         </button>
       </div>
     </div>
-
     <div class="search-bar" id="searchBar">
       <div class="container">
-        <input type="search" id="searchInput" placeholder="Rechercher un produit : maillot, chaussures, survêtement…">
+        <input type="search" id="searchInput" placeholder="Rechercher : maillot, crampons, survêtement…">
       </div>
     </div>
   </header>
 
-  <!-- Hero -->
-  <section class="hero" id="accueil">
-    <div class="hero-slides">
-      <div class="hero-slide active" data-theme="green">
-        <div class="container hero-grid">
-          <div class="hero-text">
-            <p class="eyebrow">Nouvelle collection 2026</p>
-            <h1>Dépasse <span>tes limites</span></h1>
-            <p class="lead">Vêtements, chaussures et équipements pour l'entraînement, le match et la vie de tous les jours.</p>
-            <div class="hero-cta">
-              <a href="#boutique" class="btn btn-primary">Acheter maintenant</a>
-              <a href="#categories" class="btn btn-ghost">Voir les catégories</a>
+  <!-- ===== Dark top: hero + tiles ===== -->
+  <section class="dark-top smoke" id="accueil">
+    <span class="corner corner-tl"></span>
+    <span class="corner corner-tr"></span>
+
+    <div class="hero">
+      <div class="hero-slides">
+        <div class="hero-slide active">
+          <div class="container hero-grid">
+            <div class="hero-text">
+              <h1>Boost your<br><span>power</span> now</h1>
+              <p class="lead">Vêtements, chaussures et équipements pour l'entraînement, le match et la vie de tous les jours. Livraison partout au Maroc.</p>
+              <a href="#boutique" class="btn-skew">Acheter</a>
             </div>
+            <div class="hero-visual" data-slot="hero1"></div>
           </div>
-          <div class="hero-visual"><div class="hero-ring"></div><div class="hero-art" data-icon="shoe"></div></div>
         </div>
-      </div>
-      <div class="hero-slide" data-theme="blue">
-        <div class="container hero-grid">
-          <div class="hero-text">
-            <p class="eyebrow">Spécial football</p>
-            <h1>Maillots & <span>crampons</span></h1>
-            <p class="lead">Les maillots de tes équipes préférées et des crampons pour tous les terrains.</p>
-            <div class="hero-cta">
-              <a href="#boutique" class="btn btn-primary" data-goto="maillots">Voir les maillots</a>
-              <a href="#boutique" class="btn btn-ghost" data-goto="chaussures">Voir les crampons</a>
+        <div class="hero-slide">
+          <div class="container hero-grid">
+            <div class="hero-text">
+              <h1>Maillots &amp;<br><span>crampons</span></h1>
+              <p class="lead">Les maillots de tes équipes préférées et des crampons pour tous les terrains.</p>
+              <a href="#boutique" class="btn-skew" data-goto="maillots">Voir les maillots</a>
             </div>
+            <div class="hero-visual" data-slot="hero2"></div>
           </div>
-          <div class="hero-visual"><div class="hero-ring"></div><div class="hero-art" data-icon="jersey"></div></div>
         </div>
-      </div>
-      <div class="hero-slide" data-theme="dark">
-        <div class="container hero-grid">
-          <div class="hero-text">
-            <p class="eyebrow">Promos de la semaine</p>
-            <h1>Jusqu'à <span>-30%</span></h1>
-            <p class="lead">Profite des réductions sur une sélection de produits, dans la limite des stocks.</p>
-            <div class="hero-cta">
-              <a href="#promos" class="btn btn-primary">Voir les promos</a>
+        <div class="hero-slide">
+          <div class="container hero-grid">
+            <div class="hero-text">
+              <h1>Promos<br>jusqu'à <span>-30%</span></h1>
+              <p class="lead">Réductions sur une sélection de produits, dans la limite des stocks.</p>
+              <a href="#boutique" class="btn-skew" data-goto="promo">Voir les promos</a>
             </div>
+            <div class="hero-visual" data-slot="hero3"></div>
           </div>
-          <div class="hero-visual"><div class="hero-ring"></div><div class="hero-art" data-icon="ball"></div></div>
         </div>
       </div>
+      <div class="hero-dots" id="heroDots"></div>
     </div>
-    <div class="hero-dots" id="heroDots"></div>
+
+    <div class="container tiles" id="collections"></div>
   </section>
 
-  <!-- Features -->
-  <section class="features">
-    <div class="container features-grid">
-      <div class="feature"><div class="f-ico">🚚</div><div><b>Livraison rapide</b><small>24–72h partout au Maroc</small></div></div>
-      <div class="feature"><div class="f-ico">💵</div><div><b>Paiement à la livraison</b><small>Payez à la réception</small></div></div>
-      <div class="feature"><div class="f-ico">✅</div><div><b>Qualité garantie</b><small>Produits sélectionnés</small></div></div>
-      <div class="feature"><div class="f-ico">🔄</div><div><b>Échange facile</b><small>Sous 7 jours</small></div></div>
-    </div>
-  </section>
-
-  <!-- Categories -->
-  <section class="section" id="categories">
+  <!-- ===== Newest products ===== -->
+  <section class="products-sec" id="produits">
     <div class="container">
-      <div class="section-head">
-        <h2>Nos <span>catégories</span></h2>
-        <p>Trouve ce qu'il te faut pour ton sport</p>
+      <div class="sec-title">
+        <h2>Explore the newest products</h2>
+        <p>Les nouveautés et les produits les plus demandés chez Asser Sport.</p>
       </div>
-      <div class="cat-grid" id="catGrid"></div>
+      <div class="pgrid" id="featured"></div>
+
+      <div class="perks">
+        <div><b>🚚 Livraison</b><small>24–72h partout au Maroc</small></div>
+        <div><b>💵 Paiement</b><small>À la livraison</small></div>
+        <div><b>🎁 Gratuite</b><small>Dès <span id="freeShip">500</span> DH d'achat</small></div>
+        <div><b>🔄 Échange</b><small>Sous 7 jours</small></div>
+      </div>
     </div>
   </section>
 
-  <!-- Featured -->
-  <section class="section section-alt">
+  <!-- ===== Performance (white) ===== -->
+  <section class="perf perf-white">
+    <div class="container perf-grid">
+      <div class="perf-text">
+        <h2>Bring your<br>performance<br>to higher level</h2>
+        <p>Des tenues techniques qui respirent, sèchent vite et suivent chacun de tes mouvements, à la salle comme sur le terrain.</p>
+        <a href="#boutique" class="btn-skew dark" data-goto="homme">Découvrir</a>
+      </div>
+      <div class="perf-visual" data-slot="perf1"></div>
+    </div>
+  </section>
+
+  <!-- ===== Performance (green) ===== -->
+  <section class="perf perf-green">
+    <span class="big-num">10</span>
+    <div class="container perf-grid reverse">
+      <div class="perf-visual" data-slot="perf2"></div>
+      <div class="perf-text">
+        <h2>Équipe-toi<br>comme un<br>champion</h2>
+        <p>Chaussures de running, crampons, gants, ballons et accessoires : tout le matériel pour progresser.</p>
+        <a href="#boutique" class="btn-skew dark" data-goto="chaussures">Voir les chaussures</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Shop ===== -->
+  <section class="shop" id="boutique">
     <div class="container">
-      <div class="section-head row">
-        <div><h2>Produits <span>vedettes</span></h2><p>Les plus demandés du moment</p></div>
-        <div class="slider-btns">
-          <button class="round-btn" data-slide="-1" aria-label="Précédent">‹</button>
-          <button class="round-btn" data-slide="1" aria-label="Suivant">›</button>
-        </div>
-      </div>
-      <div class="slider" id="featured"></div>
-    </div>
-  </section>
-
-  <!-- Promo banner -->
-  <section class="promo-banner" id="promos">
-    <div class="container promo-inner">
-      <div>
-        <p class="eyebrow">Offre limitée</p>
-        <h2>Les promos <span>Asser Sport</span></h2>
-        <p>Réductions sur les chaussures, les maillots et les tenues d'entraînement. Ne rate pas l'occasion.</p>
-        <div class="countdown" id="countdown">
-          <div><b id="cdD">00</b><small>Jours</small></div>
-          <div><b id="cdH">00</b><small>Heures</small></div>
-          <div><b id="cdM">00</b><small>Min</small></div>
-          <div><b id="cdS">00</b><small>Sec</small></div>
-        </div>
-        <button class="btn btn-light" id="showPromos">Voir toutes les promos</button>
-      </div>
-      <div class="promo-art"><div class="hero-art" data-icon="shoe"></div><span class="promo-tag">-30%</span></div>
-    </div>
-  </section>
-
-  <!-- Shop -->
-  <section class="section" id="boutique">
-    <div class="container">
-      <div class="section-head">
-        <h2>La <span>boutique</span></h2>
+      <div class="sec-title">
+        <h2>La boutique</h2>
         <p>Tous nos produits</p>
       </div>
-
       <div class="shop-toolbar">
         <div class="chips" id="chips"></div>
         <select id="sort" aria-label="Trier">
@@ -185,32 +159,27 @@
           <option value="name">Nom A → Z</option>
         </select>
       </div>
-
-      <div class="grid" id="grid"></div>
+      <div class="pgrid" id="grid"></div>
       <p class="empty" id="empty" hidden>Aucun produit trouvé.</p>
     </div>
   </section>
 
-  <!-- Newsletter -->
-  <section class="newsletter">
-    <div class="container news-inner">
-      <div>
-        <h2>Rejoins la <span>team</span></h2>
-        <p>Inscris-toi pour recevoir les nouveautés et les promos en premier.</p>
-      </div>
+  <!-- ===== Signup + footer ===== -->
+  <section class="signup">
+    <div class="container signup-inner">
+      <h2>Inscris-toi &amp;<br>gagne <span>-10%</span><br>sur ta commande</h2>
       <form id="newsForm">
         <input type="email" required placeholder="Ton adresse e-mail">
-        <button class="btn btn-primary" type="submit">S'inscrire</button>
+        <button type="submit">Valider</button>
       </form>
     </div>
   </section>
 
-  <!-- Footer -->
-  <footer class="footer" id="contact">
+  <footer class="footer smoke" id="contact">
     <div class="container footer-grid">
-      <div>
-        <a href="#" class="brand light"><img src="img/logo.png" alt="" width="56" height="56"><span>ASSER <em>SPORT</em></span></a>
-        <p class="muted">Ton magasin de sport : vêtements, chaussures, maillots et équipements.</p>
+      <div class="f-about">
+        <a href="#" class="brand"><img src="img/logo.png" alt="" width="54" height="54"><span>ASSER <em>SPORT</em></span></a>
+        <p>Ton magasin de sport : vêtements, chaussures, maillots et équipements. Paiement à la livraison partout au Maroc.</p>
         <div class="socials">
           <a id="lnkIg" href="#" aria-label="Instagram"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6"/></svg></a>
           <a id="lnkFb" href="#" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v2H7v4h3v6h4v-6h3l1-4h-4V8z"/></svg></a>
@@ -218,44 +187,33 @@
           <a id="lnkWa" href="#" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.5-2-1-1 .8a4 4 0 0 1-2-2l.8-1-1-2z"/></svg></a>
         </div>
       </div>
-      <div>
-        <h4>Boutique</h4>
-        <ul id="footCats"></ul>
-      </div>
-      <div>
-        <h4>Aide</h4>
+      <div><h4>Catégories</h4><ul id="footCats"></ul></div>
+      <div><h4>Aide</h4>
         <ul>
           <li><a href="#">Livraison</a></li>
-          <li><a href="#">Échanges & retours</a></li>
+          <li><a href="#">Échanges &amp; retours</a></li>
           <li><a href="#">Guide des tailles</a></li>
           <li><a href="#">FAQ</a></li>
         </ul>
       </div>
-      <div>
-        <h4>Contact</h4>
-        <ul class="contact-list">
+      <div><h4>Contact</h4>
+        <ul>
           <li id="ctAddr"></li>
           <li><a id="ctPhone" href="#"></a></li>
           <li><a id="ctMail" href="#"></a></li>
         </ul>
       </div>
     </div>
-    <div class="container footer-bottom">
-      <span>© <span id="year"></span> Asser Sport. Tous droits réservés.</span>
-      <span class="pay">Paiement à la livraison · Virement</span>
-    </div>
+    <div class="footer-bottom">© <span id="year"></span> Asser Sport. Tous droits réservés.</div>
   </footer>
 
-  <!-- WhatsApp float -->
   <a class="wa-float" id="waFloat" href="#" target="_blank" rel="noopener" aria-label="WhatsApp">
     <svg viewBox="0 0 24 24"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.5-2-1-1 .8a4 4 0 0 1-2-2l.8-1-1-2z"/></svg>
   </a>
 
-  <!-- Product modal -->
   <div class="overlay" id="overlay"></div>
   <div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Produit"></div>
 
-  <!-- Cart drawer -->
   <aside class="drawer" id="drawer" aria-label="Panier">
     <div class="drawer-head">
       <h3>Mon panier</h3>
@@ -270,7 +228,7 @@
         <input name="phone" required placeholder="Téléphone" inputmode="tel">
         <input name="city" required placeholder="Ville">
         <input name="address" placeholder="Adresse">
-        <button class="btn btn-primary btn-block" type="submit">Commander via WhatsApp</button>
+        <button class="btn-skew full" type="submit">Commander via WhatsApp</button>
       </form>
     </div>
   </aside>
