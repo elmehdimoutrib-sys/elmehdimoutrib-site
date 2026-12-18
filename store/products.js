@@ -21,19 +21,19 @@ const STORE = {
 /* Big photos of the page (athletes, banners). Put the file in store/img/ and write its path.
    Leave "" to show the drawn neon icon instead. */
 const IMAGES = {
-  hero1: { image: "", icon: "shoe"   },   // grande photo du slide 1
-  hero2: { image: "", icon: "jersey" },   // slide 2
-  hero3: { image: "", icon: "ball"   },   // slide 3
-  perf1: { image: "", icon: "shirt"  },   // section blanche « Bring your performance »
-  perf2: { image: "", icon: "shoe"   }    // section verte
+  hero1: { image: "img/photos/hero1.jpg", icon: "shoe"   },   // grande photo du slide 1
+  hero2: { image: "img/photos/hero2.jpg", icon: "jersey" },   // slide 2
+  hero3: { image: "img/photos/hero3.jpg", icon: "ball"   },   // slide 3
+  perf1: { image: "img/photos/perf1.jpg", icon: "shirt"  },   // section blanche « Bring your performance »
+  perf2: { image: "img/photos/perf2.jpg", icon: "shoe"   }    // section verte
 };
 
 /* The 4 green/black blocks under the hero */
 const TILES = [
-  { title: "Collection Homme",  text: "T-shirts, shorts et survêtements pour t'entraîner à fond.", category: "homme",      image: "", icon: "shirt"  },
-  { title: "Collection Femme",  text: "Leggings, brassières et vestes, confort et style.",         category: "femme",      image: "", icon: "bra"    },
-  { title: "Chaussures",        text: "Running, crampons et futsal pour tous les terrains.",        category: "chaussures", image: "", icon: "shoe"   },
-  { title: "Maillots",          text: "Les maillots de tes clubs et de ton équipe nationale.",      category: "maillots",   image: "", icon: "jersey" }
+  { title: "Collection Homme",  text: "T-shirts, shorts et survêtements pour t'entraîner à fond.", category: "homme",      image: "img/photos/tile-homme.jpg", icon: "shirt"  },
+  { title: "Collection Femme",  text: "Leggings, brassières et vestes, confort et style.",         category: "femme",      image: "img/photos/tile-femme.jpg", icon: "bra"    },
+  { title: "Chaussures",        text: "Running, crampons et futsal pour tous les terrains.",        category: "chaussures", image: "img/photos/tile-chaussures.jpg", icon: "shoe"   },
+  { title: "Maillots",          text: "Les maillots de tes clubs et de ton équipe nationale.",      category: "maillots",   image: "img/photos/tile-maillots.jpg", icon: "jersey" }
 ];
 
 const CATEGORIES = [
@@ -60,7 +60,10 @@ const PRODUCTS = [
   { id: 11, name: "Baskets Futsal Indoor",      category: "chaussures",  price: 389, oldPrice: "",  sizes: ["39","40","41","42","43"], colors: ["#2b7bc0","#fff"],       image: "", badge: "",        featured: false },
   { id: 12, name: "Maillot Club Domicile",      category: "maillots",    price: 249, oldPrice: "",  sizes: ["S","M","L","XL"],       colors: ["#c0392b","#fff"],          image: "", badge: "Nouveau", featured: true },
   { id: 13, name: "Maillot Équipe Nationale",   category: "maillots",    price: 299, oldPrice: 349, sizes: ["S","M","L","XL","XXL"], colors: ["#c0392b","#1f8a4c"],      image: "", badge: "Promo",   featured: true },
-  { id: 14, name: "Ballon Match Taille 5",      category: "equipement",  price: 199, oldPrice: "",  sizes: ["5"],                    colors: ["#fff"],                    image: "", badge: "",        featured: false },
+  { id: 14, name: "Ballon Match Taille 5",      category: "equipement",  price: 199, oldPrice: "",  sizes: ["5"],                    colors: ["#fff","#2b5fc0"],          image: "img/photos/ball-match.jpg",    badge: "Nouveau", featured: true },
+  { id: 21, name: "Ballon Football Classique",  category: "equipement",  price: 129, oldPrice: 159, sizes: ["4","5"],                colors: ["#fff","#111"],             image: "img/photos/ball-classic.jpg",  badge: "Promo",   featured: true },
+  { id: 22, name: "Ballon Entraînement Pro",    category: "equipement",  price: 169, oldPrice: "",  sizes: ["5"],                    colors: ["#fff"],                    image: "img/photos/ball-training.jpg", badge: "",        featured: false },
+  { id: 23, name: "Ballon Basketball T7",       category: "equipement",  price: 249, oldPrice: "",  sizes: ["7"],                    colors: ["#d86a2b"],                 image: "img/photos/ball-basket.jpg",   badge: "Nouveau", featured: true },
   { id: 15, name: "Gants de Gardien",           category: "equipement",  price: 179, oldPrice: "",  sizes: ["8","9","10"],           colors: ["#111","#1f8a4c"],          image: "", badge: "",        featured: false },
   { id: 16, name: "Haltères Réglables 2×10kg",  category: "equipement",  price: 549, oldPrice: 649, sizes: [],                       colors: ["#111"],                    image: "", badge: "Promo",   featured: false },
   { id: 17, name: "Sac de Sport 40L",           category: "accessoires", price: 189, oldPrice: "",  sizes: [],                       colors: ["#111","#1d2b4f"],          image: "", badge: "",        featured: true },

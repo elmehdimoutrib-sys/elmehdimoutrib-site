@@ -48,7 +48,14 @@
   /* Big photo slots: real photo if given, otherwise neon icon art */
   $$("[data-slot]").forEach(el => {
     const s = IMAGES[el.dataset.slot] || {};
-    el.innerHTML = s.image ? `<img src="${esc(s.image)}" alt="">` : `<div class="neon-art">${icon(s.icon)}</div>`;
+    const slide = el.closest(".hero-slide");
+    if (s.image && slide) {               // hero: the photo fills the whole banner
+      slide.classList.add("has-photo");
+      slide.style.setProperty("--bg", `url("${s.image.replace(/"/g, "%22")}")`);
+      el.remove();
+    } else {
+      el.innerHTML = s.image ? `<div class="photo-art"><img src="${esc(s.image)}" alt=""></div>` : `<div class="neon-art">${icon(s.icon)}</div>`;
+    }
   });
 
   /* Categories */
@@ -88,7 +95,7 @@
     </article>`;
   };
 
-  const renderFeatured = () => $("#featured").innerHTML = PRODUCTS.filter(p => p.featured).slice(0, 8).map(card).join("");
+  const renderFeatured = () => $("#featured").innerHTML = PRODUCTS.filter(p => p.featured).sort((a, b) => !!b.image - !!a.image).slice(0, 8).map(card).join("");
 
   const renderGrid = () => {
     let list = PRODUCTS.filter(p =>

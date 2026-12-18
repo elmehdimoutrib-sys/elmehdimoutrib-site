@@ -308,3 +308,33 @@ h1,h2,h3,h4,.brand{font-style:italic;font-weight:900;text-transform:uppercase;le
   .modal .m-body{padding:24px}
   .header-actions #favBtn{display:none}
 }
+
+/* ===== Real photos ===== */
+/* Hero: photo fills the banner, dark fade on the text side */
+.hero-slide.has-photo{background:
+  linear-gradient(90deg,rgba(12,15,13,.97) 0,rgba(12,15,13,.82) 32%,rgba(12,15,13,.25) 62%,rgba(12,15,13,.05) 100%),
+  linear-gradient(0deg,rgba(12,15,13,1) 0,rgba(12,15,13,0) 28%),
+  var(--bg) center/cover no-repeat}
+.hero-slide.has-photo .hero-grid{grid-template-columns:minmax(0,1fr);min-height:600px}
+.hero-slide.has-photo .hero-text{max-width:620px}
+.hero-slide{position:relative}
+.hero-dots{position:relative;z-index:2;margin-top:-50px}
+
+/* Photo inside a slanted frame with a neon block behind it */
+.photo-art{position:absolute;inset:0;isolation:isolate}
+.photo-art::before{content:"";position:absolute;inset:4% 0 0 8%;background:var(--neon);clip-path:polygon(22% 0,100% 0,78% 100%,0 100%);z-index:-1}
+.photo-art img{width:100%;height:100%;object-fit:cover;clip-path:polygon(22% 0,100% 0,78% 100%,0 100%);transform:translate(-4%,-3%);filter:none}
+.perf-green .photo-art::before{background:var(--black)}
+.perf [data-slot]{aspect-ratio:.85}
+
+/* Tiles: photo in the slanted half */
+.tile-media img{position:absolute;inset:0;clip-path:polygon(35% 0,100% 0,100% 100%,0 100%);transform:translateX(10px);transition:transform .5s}
+.tile:hover .tile-media img{transform:translateX(10px) scale(1.05)}
+
+@media (max-width:900px){
+  .hero-slide.has-photo{background:
+    linear-gradient(0deg,rgba(12,15,13,1) 0,rgba(12,15,13,.85) 45%,rgba(12,15,13,.2) 100%),
+    var(--bg) center top/cover no-repeat}
+  .hero-slide.has-photo .hero-grid{min-height:560px;align-items:end;padding-bottom:70px}
+  .hero-slide.has-photo .hero-text{margin-inline:auto}
+}
