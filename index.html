@@ -269,8 +269,8 @@ nav ul a:hover{color:var(--ink)}
 
 /* clients */
 .cl{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,2fr);gap:clamp(24px,4vw,56px);align-items:stretch}
-.count{background:var(--red);border-radius:6px;padding:clamp(24px,3vw,40px);display:flex;flex-direction:column;justify-content:space-between;gap:24px;min-height:260px;--vc:rgba(255,255,255,.7);--i:14px}
-.count b{font-family:var(--wide);font-stretch:125%;font-weight:900;font-size:clamp(88px,12vw,160px);line-height:.85}
+.count{container-type:inline-size;background:var(--red);border-radius:6px;padding:clamp(24px,3vw,40px);display:flex;flex-direction:column;justify-content:space-between;gap:24px;min-height:260px;--vc:rgba(255,255,255,.7);--i:14px}
+.count b{font-family:var(--wide);font-stretch:125%;font-weight:900;font-size:clamp(72px,40cqw,120px);line-height:.85;white-space:nowrap}
 .count span{font-size:clamp(18px,1.8vw,22px);line-height:1.35;max-width:16ch}
 .names{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line);border-left:1px solid var(--line)}
 .names div{border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:clamp(18px,2.6vw,34px) 16px;text-align:center;font-weight:700;font-stretch:110%;font-size:clamp(15px,1.6vw,20px);display:grid;place-items:center;min-height:96px;transition:background .2s}
@@ -391,8 +391,8 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
         <p class="say">I’m a <b>director, photographer and video editor</b>. I film events, documentaries, corporate content and digital campaigns, from the first idea to the final grade.</p>
       </div>
       <div class="xp glass">
-        <b class="n">7<sup>+</sup></b>
-        <div><strong>Years of experience</strong><span><b class="cnt"></b> selected projects</span></div>
+        <b class="n">8<sup>+</sup></b>
+        <div><strong>Years of experience</strong><span><b class="cnt"></b><b>+</b> professional clients</span></div>
       </div>
       <div class="do glass">
         <h2>What I do</h2>
@@ -440,7 +440,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
   <div class="wrap">
     <div class="head"><h2>Clients &amp; partners</h2></div>
     <div class="cl">
-      <div class="count vf"><b>10</b><span>brands and institutions that trusted the camera</span></div>
+      <div class="count vf"><b>11+</b><span>brands and institutions that trusted the camera</span></div>
       <div class="names" id="names"></div>
     </div>
     <div class="marq" aria-label="Sponsors">
