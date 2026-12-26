@@ -351,15 +351,19 @@ body.lock{overflow:hidden}
 /* scroll motion: anything still below the screen waits hidden, the script at the end animates it in */
 .off{opacity:0}
 section.band{overflow-x:clip}
-#work h2:focus{outline:none}
-/* "Watch my work": the page slides away to the left and the work section comes in from the right */
+h1:focus,h2:focus,h3:focus{outline:none}
+/* in-page links: the page slides away and the target section comes in from the side */
 nav{view-transition-name:nav}
 ::view-transition-group(nav){z-index:2}
 ::view-transition-old(root),::view-transition-new(root){animation:.85s cubic-bezier(.7,0,.2,1) both;mix-blend-mode:normal}
 ::view-transition-old(root){animation-name:page-out}
 ::view-transition-new(root){animation-name:page-in}
+.back::view-transition-old(root){animation-name:page-out-back}
+.back::view-transition-new(root){animation-name:page-in-back}
 @keyframes page-out{to{transform:translateX(-45%);opacity:.25}}
 @keyframes page-in{from{transform:translateX(100%)}}
+@keyframes page-out-back{to{transform:translateX(45%);opacity:.25}}
+@keyframes page-in-back{from{transform:translateX(-100%)}}
 @media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 
 /* gear background */
@@ -728,7 +732,8 @@ dragStrip(document.querySelector('.chips.mq'), 28);
     left:  'translateX(-110px)',
     right: 'translateX(110px)',
     pop:   'scale(.6)',
-    side:  'translateX(60vw)'
+    side:  'translateX(60vw)',
+    sideBack: 'translateX(-60vw)'
   };
   const plan = [
     ['title', 'section h2, .qf h3, .qf .kick', 'left', 900],
@@ -784,26 +789,30 @@ dragStrip(document.querySelector('.chips.mq'), 28);
     });
   }, { passive: true });
 
-  /* "Watch my work" (and Work in the menu) */
-  const work = document.getElementById('work'), title = work.querySelector('h2');
-  title.tabIndex = -1;
-  const enterWork = () => {
-    scrollTo({ top: work.offsetTop - 64, behavior: 'instant' });
+  /* every in-page link: the target section slides in from the right, or from the left when it is above */
+  const enter = (target, back) => {
+    scrollTo({ top: target.id === 'top' ? 0 : target.getBoundingClientRect().top + scrollY - (target.id === 'qf' ? 96 : 64), behavior: 'instant' });
     let i = 0;
     how.forEach((h, el) => {
-      if (!work.contains(el)) return;
       const r = el.getBoundingClientRect();
-      if (r.top < innerHeight && r.bottom > 0) { if (h.a) h.a.cancel(); show(el, 180 + Math.min(i++, 8) * 95, 'side'); }
+      if (r.top < innerHeight && r.bottom > 64) { if (h.a) h.a.cancel(); show(el, 180 + Math.min(i++, 8) * 80, back ? 'sideBack' : 'side'); }
     });
   };
-  document.querySelectorAll('a[href="#work"]').forEach(a => a.addEventListener('click', e => {
-    if (e.metaKey || e.ctrlKey || e.shiftKey) return;
-    e.preventDefault();
-    if (location.hash !== '#work') history.pushState(null, '', '#work');
-    const done = () => title.focus({ preventScroll: true });
-    if (document.startViewTransition) document.startViewTransition(enterWork).finished.then(done, done);
-    else { enterWork(); done(); }
-  }));
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    const target = a.hash.length > 1 && document.getElementById(a.hash.slice(1));
+    if (!target) return;
+    const title = target.querySelector('h1,h2,h3');
+    a.addEventListener('click', e => {
+      if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+      e.preventDefault();
+      if (location.hash !== a.hash) history.pushState(null, '', a.hash);
+      const back = target.getBoundingClientRect().top < -8, root = document.documentElement;
+      const done = () => { if (title) { title.tabIndex = -1; title.focus({ preventScroll: true }); } };
+      if (!document.startViewTransition) { enter(target, back); done(); return; }
+      root.classList.toggle('back', back);
+      document.startViewTransition(() => enter(target, back)).finished.then(done, done);
+    });
+  });
 })();
 </script>
 </body>
