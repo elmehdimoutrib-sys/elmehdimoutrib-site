@@ -789,6 +789,16 @@ dragStrip(document.querySelector('.chips.mq'), 28);
     });
   }, { passive: true });
 
+  /* the hero title sequence rewinds once it is off screen and plays again on the way back
+     (the 80px margin ignores the strip hidden behind the sticky menu) */
+  const hero = document.querySelector('.hero');
+  const seq = () => hero.getAnimations({ subtree: true }).filter(a => a instanceof CSSAnimation);
+  let rewound = false;
+  new IntersectionObserver(([e]) => {
+    if (!e.isIntersecting) { if (!rewound) { rewound = true; seq().forEach(a => { a.pause(); a.currentTime = 0; }); } }
+    else if (rewound && e.intersectionRect.height > innerHeight * .3) { rewound = false; seq().forEach(a => a.play()); }
+  }, { rootMargin: '-80px 0px 0px 0px', threshold: Array.from({ length: 21 }, (_, i) => i / 20) }).observe(hero);
+
   /* every in-page link: the target section slides in from the right, or from the left when it is above */
   const enter = (target, back) => {
     scrollTo({ top: target.id === 'top' ? 0 : target.getBoundingClientRect().top + scrollY - (target.id === 'qf' ? 96 : 64), behavior: 'instant' });
